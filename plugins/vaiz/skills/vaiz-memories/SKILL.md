@@ -1,6 +1,6 @@
 ---
 name: vaiz-memories
-description: Persist and retrieve team knowledge in Vaiz Space Memory — assemble task context, write Devlogs and durable records, search with lifecycle-aware ranking, and link entries to tasks and GitHub.
+description: Persist and retrieve team knowledge in Vaiz Space Memory — assemble task context, write Devlogs and durable records, search with lifecycle-aware ranking, and link entries to tasks and code on GitHub or GitLab.
 ---
 
 # Vaiz Space Memory
@@ -11,7 +11,7 @@ Space Memory is the shared, long-lived knowledge base of a Vaiz space. This skil
 
 The Vaiz MCP server (`https://api.vaiz.com/mcp`) must be available through the installed Vaiz plugin and authorized with OAuth. This skill does not replace authentication: if the Vaiz tools are missing or return an authorization error, open the Vaiz connection and complete OAuth sign-in first.
 
-Vaiz tools can appear under different names depending on how Vaiz is connected: `mcp__Vaiz__get_tasks` for a directly configured MCP server, or `mcp__codex_apps__vaiz_get_tasks` (sometimes with a longer app prefix such as `vaiz_testing_`) when Vaiz is installed as an app. Match tool names case-insensitively and by the tool suffix (`get_tasks`, `query_tasks`, …), not by an exact `Vaiz` prefix. Tools may also be loaded lazily: a Vaiz tool that is not in the current tool list is not missing — load it through tool search (for example `Vaiz get_tasks`) before concluding it is unavailable. Work with Vaiz only through these tools: do not open app.vaiz.com in a browser or drive the Vaiz desktop app with Computer Use, even if the user's `@Vaiz` mention also resolves to that app.
+Vaiz tools can appear under different names depending on how Vaiz is connected: `mcp__Vaiz__query_tasks` for a directly configured MCP server, or `mcp__codex_apps__vaiz_query_tasks` (sometimes with a longer app prefix such as `vaiz_testing_`) when Vaiz is installed as an app. Match tool names case-insensitively and by the tool suffix (`query_tasks`, `show_tasks`, …), not by an exact `Vaiz` prefix. Tools may also be loaded lazily: a Vaiz tool that is not in the current tool list is not missing — load it through tool search (for example `Vaiz query_tasks`) before concluding it is unavailable. Work with Vaiz only through these tools: do not open app.vaiz.com in a browser or drive the Vaiz desktop app with Computer Use, even if the user's `@Vaiz` mention also resolves to that app.
 
 ## When to use
 
@@ -53,9 +53,9 @@ If the current session fixes a recorded `Problem` or eliminates a recorded `Risk
 
 ## Reading
 
-- `get_task_context` — pass a task database id or its HRID (for example `PRJ-123`). Returns the task together with the memories linked to it and to its project. Use it first when starting on a task.
-- `search_memory` — natural-language query across the space. Results are ranked with lifecycle awareness, so active records surface first. Use it for "how do we…", "why did we…", and "has anyone seen…" questions.
-- `list_memories` — filter by kind, status, project, task, tag, or author when you want a structured view rather than a semantic search.
+- `get_task_context` — pass a task database id or its HRID (for example `PRJ-123`). Returns the task with compact sections for decisions, open problems, active risks, relevant context, recent Devlogs, and deduplicated code links. `limitPerSection` caps each section (default 5, max 20). Use it first when starting on a task.
+- `search_memory` — natural-language query across the space. Results are ranked with lifecycle awareness, so active records surface first; only `Active` and `Resolved` records are returned unless you pass `statuses`. Use it for "how do we…", "why did we…", and "has anyone seen…" questions.
+- `list_memories` — filter by kind, status, project, related task, tag, or source (`Human` / `Agent`) when you want a structured view rather than a semantic search. Without `statuses` it returns every status, so pass `statuses: ["Active"]` for current knowledge.
 
 Always search before creating. If an equivalent record already exists, update its status, supersede it, or link it to the task instead of creating a duplicate.
 
@@ -69,14 +69,15 @@ Prefer `create_devlog` when closing a session. Provide:
 - arrays of `Decision`, `Problem`, and `Risk` entries discovered during the session (each becomes its own durable record);
 - `relatedTasks` — the task ids or HRIDs this work belongs to;
 - `projectId` — the project the work lives in;
-- `relatedGitHubEntities` — pull requests, issues, commits, or branches touched;
+- `relatedCodeEntities` — GitHub/GitLab branches, pull/merge requests, or commits touched;
+- `commits` — commit provenance for the records;
 - a stable `idempotencyKey` — reuse the exact same key when retrying after a failure so the Devlog is not written twice.
 
-Set `clientName` to `Codex`. Leave `linkGitHubEntitiesToRelatedTasks` at `false` unless the same code link genuinely belongs on every related task.
+Set `clientName` to `Codex`. Leave `linkCodeEntitiesToRelatedTasks` at `false` unless the same code link genuinely belongs on every related task. `Context` and `Convention` are not part of a Devlog; record them with `create_memory`.
 
 ### Single record: `create_memory`
 
-Use `create_memory` for one durable record outside a Devlog — for example a `Convention` agreed in a review, or a `Decision` made before any code is written. Give it a kind, a clear title, the body, and any related tasks, project, tags, and GitHub entities. Set `clientName` to `Codex`.
+Use `create_memory` for one durable record outside a Devlog — for example a `Convention` agreed in a review, or a `Decision` made before any code is written. Give it a kind, a clear title, the body, and any related tasks, project, tags, and `commits`. Set `clientName` to `Codex`. To attach a branch or PR/MR to the new record, call `link_code_entity` with its `memoryEntryId` afterwards.
 
 ### What not to store
 
@@ -85,17 +86,17 @@ Use `create_memory` for one durable record outside a Devlog — for example a `C
 
 ### Tags
 
-Tags are cross-cutting themes such as `oauth`, `billing`, or `migrations`. Do not use tags for task ids, dates, or GitHub references — those belong in `relatedTasks`, timestamps, and `relatedGitHubEntities`.
+Tags are cross-cutting themes such as `oauth`, `billing`, or `migrations`. Do not use tags for kinds, statuses, task ids, dates, client names, or branch/PR/commit references — those belong in their dedicated fields (`relatedTasks`, `relatedCodeEntities`, `commits`).
 
-## GitHub links
+## Code links
 
-To connect memories and tasks with code:
+To connect memories and tasks with code on GitHub or GitLab (details in the `vaiz-code-links` skill):
 
-1. `get_github_repositories` — list repositories connected to the space.
-2. `search_github` — find the pull request, issue, commit, or branch to link.
-3. `link_github_entity` — attach it to a task or memory.
-4. `get_github_links` — review what is already linked.
-5. `unlink_github_entity` — remove a link that no longer applies.
+1. `get_code_repositories` — list repositories connected to the space.
+2. `search_code_entities` — find the pull/merge request, commit, or branch to link.
+3. `link_code_entity` — attach it to a task or memory entry.
+4. `get_code_links` — review what is already linked.
+5. `unlink_code_entity` — remove a link that no longer applies, by its link `_id`.
 
 ## Further reading
 

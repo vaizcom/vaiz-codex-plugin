@@ -1,6 +1,6 @@
 # Vaiz plugin for ChatGPT and Codex
 
-Official Vaiz plugin for ChatGPT and Codex. It connects the assistant to your Vaiz workspace — tasks, boards, documents, milestones, Space Memory, files, workspace activity, and GitHub links — through the hosted Vaiz MCP server with OAuth.
+Official Vaiz plugin for ChatGPT and Codex. It connects the assistant to your Vaiz workspace — tasks, boards, documents, milestones, board automations, AI agents, Space Memory, files, workspace activity, and GitHub/GitLab links — through the hosted Vaiz MCP server with OAuth.
 
 There is no server code in this repository. The MCP server is hosted at `https://api.vaiz.com/mcp`. No API token belongs in this repository, and none is required to use the plugin.
 
@@ -43,13 +43,16 @@ Then start a new Codex session and complete OAuth authentication when prompted.
 | `plugins/vaiz/.codex-plugin/plugin.json` | Codex compatibility manifest and install-surface metadata |
 | `plugins/vaiz/.mcp.json` | Compatibility MCP definition |
 | `plugins/vaiz/skills/vaiz-memories` | Space Memory, task context, Devlogs, lifecycle, and search |
-| `plugins/vaiz/skills/vaiz-tasks` | Tasks and boards |
-| `plugins/vaiz/skills/vaiz-projects-milestones` | Projects, boards, history, and milestones |
-| `plugins/vaiz/skills/vaiz-documents` | Documents and comments |
-| `plugins/vaiz/skills/vaiz-files` | File upload, attachment, and reading |
-| `plugins/vaiz/skills/vaiz-workspace` | Session, spaces, members, activity, notifications, and time tracking |
-| `plugins/vaiz/skills/vaiz-github-links` | GitHub branches, pull requests, and commits linked to Vaiz work |
-| `plugins/vaiz/skills/vaiz-help` | Built-in Vaiz help and MCP resources |
+| `plugins/vaiz/skills/vaiz-tasks` | Task lists (`show_tasks` / `query_tasks`), task editing, boards a task lives on, blockers, followers, and archiving |
+| `plugins/vaiz/skills/vaiz-projects-milestones` | Projects, boards, workspace setup from templates, board configuration, history, and milestones |
+| `plugins/vaiz/skills/vaiz-documents` | Documents, fragment edits, doc tree, and comments |
+| `plugins/vaiz/skills/vaiz-files` | File upload, attachment, removal, and reading |
+| `plugins/vaiz/skills/vaiz-workspace` | Getting started, session, spaces, members and invitations, activity, notifications, and time tracking |
+| `plugins/vaiz/skills/vaiz-code-links` | GitHub and GitLab branches, pull/merge requests, and commits linked to Vaiz work |
+| `plugins/vaiz/skills/vaiz-automations` | Board automations: conditions, actions, graphs, pausing, and deleting |
+| `plugins/vaiz/skills/vaiz-agents` | Vaiz AI agents: confirming before starting a run and reviewing runs |
+| `plugins/vaiz/skills/vaiz-safe-changes` | Archiving instead of deleting, irreversible tools, restoring, and bulk changes |
+| `plugins/vaiz/skills/vaiz-help` | Vaiz knowledge base search and MCP resources |
 
 ## Development
 

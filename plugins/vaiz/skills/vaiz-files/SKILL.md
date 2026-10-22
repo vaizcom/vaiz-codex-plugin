@@ -1,6 +1,6 @@
 ---
 name: vaiz-files
-description: Upload files to Vaiz tasks, milestones, and documents from local disk or a public URL, insert them into document bodies or comments, and read attached files back including inline images and text.
+description: Upload files to Vaiz tasks, milestones, and documents from local disk or a public URL, insert them into document bodies or comments, remove them again, and read attached files back including inline images and text.
 ---
 
 # Vaiz files
@@ -11,7 +11,7 @@ Files in Vaiz are always attached to an entity: a task, a milestone, or a docume
 
 The Vaiz MCP server (`https://api.vaiz.com/mcp`) must be available through the installed Vaiz plugin and authorized with OAuth (open the Vaiz connection and complete OAuth sign-in). Local uploads also require the ability to run an HTTP request (for example `curl` in the terminal).
 
-Vaiz tools can appear under different names depending on how Vaiz is connected: `mcp__Vaiz__get_tasks` for a directly configured MCP server, or `mcp__codex_apps__vaiz_get_tasks` (sometimes with a longer app prefix such as `vaiz_testing_`) when Vaiz is installed as an app. Match tool names case-insensitively and by the tool suffix (`get_tasks`, `query_tasks`, …), not by an exact `Vaiz` prefix. Tools may also be loaded lazily: a Vaiz tool that is not in the current tool list is not missing — load it through tool search (for example `Vaiz get_tasks`) before concluding it is unavailable. Work with Vaiz only through these tools: do not open app.vaiz.com in a browser or drive the Vaiz desktop app with Computer Use, even if the user's `@Vaiz` mention also resolves to that app.
+Vaiz tools can appear under different names depending on how Vaiz is connected: `mcp__Vaiz__query_tasks` for a directly configured MCP server, or `mcp__codex_apps__vaiz_query_tasks` (sometimes with a longer app prefix such as `vaiz_testing_`) when Vaiz is installed as an app. Match tool names case-insensitively and by the tool suffix (`query_tasks`, `show_tasks`, …), not by an exact `Vaiz` prefix. Tools may also be loaded lazily: a Vaiz tool that is not in the current tool list is not missing — load it through tool search (for example `Vaiz query_tasks`) before concluding it is unavailable. Work with Vaiz only through these tools: do not open app.vaiz.com in a browser or drive the Vaiz desktop app with Computer Use, even if the user's `@Vaiz` mention also resolves to that app.
 
 ## Uploading a local file
 
@@ -29,6 +29,11 @@ Vaiz tools can appear under different names depending on how Vaiz is connected: 
 - `create_comment` with `fileIds` — attach to a new comment on that entity instead; `content` may be omitted when files are provided.
 
 Files must be attached to the entity they were uploaded for; you cannot upload to one task and attach to another.
+
+## Removing
+
+- From a document body: `replace_document_fragment` — find the file block as `get_document` shows it and replace it with an empty string (see `vaiz-documents`).
+- From one of your comments: `edit_comment` with `removeFileIds` (the `files[]._id` values from `get_task_comments` / `get_document_comments`).
 
 ## Reading a file
 

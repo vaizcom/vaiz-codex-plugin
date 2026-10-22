@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+- Skills follow the current Vaiz MCP tool names:
+  - `get_tasks` → `show_tasks` (widget for the user) and `query_tasks` (rows for the agent);
+  - `list_members` → `show_members` / `query_members`, `list_milestones` → `show_milestones` / `query_milestones`;
+  - GitHub tools → code tools with GitLab support: `get_code_repositories`, `search_code_entities`, `link_code_entity`, `get_code_links`, `unlink_code_entity`;
+  - `create_devlog` takes `relatedCodeEntities` and `linkCodeEntitiesToRelatedTasks`.
+- Renamed the `vaiz-github-links` skill to `vaiz-code-links`.
+- New skills: `vaiz-automations`, `vaiz-agents`, and `vaiz-safe-changes`.
+- Covered new tools: `get_started`, `search_knowledge_base`, `setup_space`, `create_project`, `create_board`, `get_board_templates`, `configure_board`, `reorder_board`, `edit_project`, `edit_milestone`, archive tools for tasks, milestones, projects, boards, and documents, `delete_board`, `delete_document`, `add_task_to_board`, `remove_task_from_board`, `set_followers`, `replace_document_fragment`, `edit_document`, `move_document`, `edit_comment`, `delete_comment`, `invite_members`, `set_member_role`, `set_member_deactivated`, `mark_notifications_read`, time entry creation and deletion, automation tools, and AI agent tools.
+
 ## 1.0.1
 
 - Skills now tell the agent that Vaiz tools may be deferred and must be loaded through tool search instead of being treated as missing.
