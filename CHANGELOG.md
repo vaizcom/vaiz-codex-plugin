@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- New skill `vaiz-analytics` for `execute_analytics_query`: current task breakdowns and sums, task history (completions, status changes, reassignments), lead and cycle time, time in status, tracked hours, and plan vs actual.
+- `vaiz-tasks` covers task templates (`list_task_templates`, `create_task_from_template`) and points counting questions to analytics.
+- `vaiz-code-links` covers `query_code_changes` for pull and merge requests across all connected repositories.
+- `vaiz-workspace` points time totals to analytics.
+
 ## 1.1.0
 
 - Skills follow the current Vaiz MCP tool names:

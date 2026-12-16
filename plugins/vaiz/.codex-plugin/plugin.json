@@ -1,7 +1,7 @@
 {
   "name": "vaiz",
-  "version": "1.1.0",
-  "description": "Connect ChatGPT and Codex to your Vaiz workspace: tasks, boards, documents, milestones, automations, AI agents, Space Memory, and GitHub/GitLab links via remote MCP with OAuth.",
+  "version": "1.2.0",
+  "description": "Connect ChatGPT and Codex to your Vaiz workspace: tasks, boards, documents, milestones, automations, AI agents, analytics, Space Memory, and GitHub/GitLab links via remote MCP with OAuth.",
   "author": {
     "name": "Vaiz Ltd.",
     "email": "mail@vaiz.com",
@@ -10,13 +10,13 @@
   "homepage": "https://vaiz.com",
   "repository": "https://github.com/vaizcom/vaiz-codex-plugin",
   "license": "MIT",
-  "keywords": ["vaiz", "mcp", "project-management", "tasks", "documents", "space-memory", "oauth", "chatgpt", "codex", "automations", "ai-agents", "github", "gitlab"],
+  "keywords": ["vaiz", "mcp", "project-management", "tasks", "documents", "space-memory", "oauth", "chatgpt", "codex", "automations", "ai-agents", "analytics", "github", "gitlab"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Vaiz",
     "shortDescription": "Manage your Vaiz workspace",
-    "longDescription": "Work with Vaiz tasks, boards, documents, milestones, board automations, AI agents, Space Memory, files, workspace activity, time tracking, and GitHub/GitLab links through a hosted MCP server with OAuth.",
+    "longDescription": "Work with Vaiz tasks, boards, documents, milestones, task templates, board automations, AI agents, analytics reports, Space Memory, files, workspace activity, time tracking, and GitHub/GitLab links through a hosted MCP server with OAuth.",
     "developerName": "Vaiz Ltd.",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],
@@ -95,7 +95,7 @@
         "demo_recording_url": "https://www.youtube.com/watch?v=LwmUlMinUfQ"
       },
       "publication": {
-        "release_notes": "Updated for the current Vaiz MCP tool set: show_*/query_* lists, project and board setup, automations, AI agents, safe archiving, document fragment edits, followers, time logging, and GitHub/GitLab code links."
+        "release_notes": "Adds task templates, analytics queries (breakdowns, history, cycle time, tracked hours), and pull/merge request queries across connected GitHub/GitLab repositories."
       }
     }
   }

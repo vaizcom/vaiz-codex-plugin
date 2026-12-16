@@ -1,6 +1,6 @@
 ---
 name: vaiz-code-links
-description: Connect code to work in Vaiz — discover GitHub and GitLab repositories connected to the space, search branches, pull or merge requests, and commits, and link or unlink them on tasks and Space Memory entries so PR/MR state syncs into Vaiz.
+description: Connect code to work in Vaiz — discover GitHub and GitLab repositories connected to the space, list pull and merge requests across repositories, search branches, pull or merge requests, and commits, and link or unlink them on tasks and Space Memory entries so PR/MR state syncs into Vaiz.
 ---
 
 # Vaiz code links (GitHub and GitLab)
@@ -20,6 +20,12 @@ Vaiz tools can appear under different names depending on how Vaiz is connected: 
 3. `link_code_entity` — attach the entity to a task (`taskId`, id or HRID) or to a memory entry (`memoryEntryId`), exactly one of them. Pass `number` for a PR/MR, `branchName` for a branch, `commitSha` for a commit. Details are verified against the provider before linking; linking is idempotent.
 4. `get_code_links` — list existing links on a task or memory entry; each has a link `_id`.
 5. `unlink_code_entity` — remove a link by its `linkId` (the `_id` from `get_code_links`), not by PR number or sha. Only the Vaiz-side link is removed.
+
+## Questions across repositories
+
+`query_code_changes` lists pull requests (GitHub) and merge requests (GitLab) of every connected repository from Vaiz's synced copy, most recently updated first (`limit` up to 50, next page with `page.nextCursor`). Filter by `repositories`, `statuses` (`open`, `draft`, `merged`, `closed`), `authors` (provider logins), `targetBranches`, `updatedFrom` / `updatedTo`, `mergedFrom` / `mergedTo`, `hasLinkedTask`, and `query` (`#12` / `!12` or text in the title or source branch). Each row carries the linked tasks the user can read.
+
+Use it for "what was merged into release/4.2 today", "which open PRs have no task" (`hasLinkedTask: false`), or "what did octocat ship this week". Use `search_code_entities` instead for branches and commits, or for a live lookup in one repository. Requires the Code power-up.
 
 ## When to link
 

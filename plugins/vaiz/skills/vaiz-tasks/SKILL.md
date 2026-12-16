@@ -1,6 +1,6 @@
 ---
 name: vaiz-tasks
-description: Find, show, read, create, and update Vaiz tasks — show task lists as a widget or query them as data, inspect a task with its comments and history, create tasks with Markdown descriptions, edit fields, move between columns and boards, archive and restore, and manage blockers and followers.
+description: Find, show, read, create, and update Vaiz tasks — show task lists as a widget or query them as data, inspect a task with its comments and history, create tasks with Markdown descriptions or from task templates, edit fields, move between columns and boards, archive and restore, and manage blockers and followers.
 ---
 
 # Vaiz tasks
@@ -66,6 +66,15 @@ Mentions in Markdown use `@[label](kind:id)` where kind is `user`, `task`, `docu
 
 Before creating: search for an existing task on the same topic with `query_tasks` or `search_space`, and read `get_board` to pick a valid column and type. To create a whole project with boards, milestones, and starter tasks at once, use `setup_space` instead (see `vaiz-projects-milestones`).
 
+## Creating from a template
+
+When the user asks for a task "from a template" or names a template:
+
+1. `list_task_templates` — templates of the space, newest first (`limit` up to 50, next page with `page.nextCursor`). Each row shows the template name, the task title it creates, priority, assignee, due offsets, its boards (`boards[0]` is the default destination), and its subtasks.
+2. `create_task_from_template` with `templateId`. Pass only what the user wants to change (`name`, `description`, `priority`, `assignees`, `dueStart` / `dueEnd`, `boardId`, `groupId`); everything else comes from the template. The task is also added to the template's other boards, and template subtasks are created unless `includeSubtasks: false`.
+
+The new task and each template subtask fire "task created" automations and agent triggers, and a template assignee may be an AI agent. Check `list_agents` first when agents watch the board, and report `agentInvocations` from the response.
+
 ## Editing a task
 
 `edit_task` takes a `data` object with `taskId` plus only the fields to change: `name`, `assignees` (replacement list; `[]` unassigns everyone), `completed` (`true` to close, `false` to reopen), `dueStart` / `dueEnd` (`null` clears), `priority`, `types`, `milestones` (replacement lists), `group` to move to another column, `parentTask` (id to nest, `null` to detach), `coverUrl`, `customFields`. It always works on the task's main board.
@@ -102,6 +111,10 @@ Re-adding a board restores the task's previous column and milestones there. Type
 ## AI agents
 
 Members with `isAgent: true` are AI agents, not people. Assigning one in `create_task` / `edit_task` starts an agent run that may change the task and spends AI credits. Tell the user it is an agent and confirm first, then report `agentInvocations` from the response (see the `vaiz-agents` skill). Never pick an agent as a fallback assignee.
+
+## Counts and reports
+
+For sums of estimates, breakdowns by two fields, lead or cycle time, or history ("how many tasks were completed last week") use `execute_analytics_query` — see the `vaiz-analytics` skill. Simple one-field counts can stay with `query_tasks`.
 
 ## Good habits
 
