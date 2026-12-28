@@ -61,6 +61,8 @@ Always search before creating. If an equivalent record already exists, update it
 
 ## Writing
 
+For both `create_devlog` and `create_memory`, set `clientName` to `ChatGPT` when using this plugin in ChatGPT, including coding sessions. The `mcp__codex_apps__` tool prefix does not identify the host. Use `Codex CLI` only when running in the standalone command-line client.
+
 ### End of session: `create_devlog`
 
 Prefer `create_devlog` when closing a session. Provide:
@@ -73,11 +75,11 @@ Prefer `create_devlog` when closing a session. Provide:
 - `commits` — commit provenance for the records;
 - a stable `idempotencyKey` — reuse the exact same key when retrying after a failure so the Devlog is not written twice.
 
-Set `clientName` to `Codex`. Leave `linkCodeEntitiesToRelatedTasks` at `false` unless the same code link genuinely belongs on every related task. `Context` and `Convention` are not part of a Devlog; record them with `create_memory`.
+Leave `linkCodeEntitiesToRelatedTasks` at `false` unless the same code link genuinely belongs on every related task. `Context` and `Convention` are not part of a Devlog; record them with `create_memory`.
 
 ### Single record: `create_memory`
 
-Use `create_memory` for one durable record outside a Devlog — for example a `Convention` agreed in a review, or a `Decision` made before any code is written. Give it a kind, a clear title, the body, and any related tasks, project, tags, and `commits`. Set `clientName` to `Codex`. To attach a branch or PR/MR to the new record, call `link_code_entity` with its `memoryEntryId` afterwards.
+Use `create_memory` for one durable record outside a Devlog — for example a `Convention` agreed in a review, or a `Decision` made before any code is written. Give it a kind, a clear title, the body, and any related tasks, project, tags, and `commits`. To attach a branch or PR/MR to the new record, call `link_code_entity` with its `memoryEntryId` afterwards.
 
 ### What not to store
 

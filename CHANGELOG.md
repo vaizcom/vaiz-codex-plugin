@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+- `vaiz-code-links` names the current OAuth scopes: `code:read` and `code:write` instead of the old `github:*` and `gitlab:*`.
+- `vaiz-memories` sets `clientName` to `ChatGPT` in ChatGPT, including coding sessions, and to `Codex CLI` in the standalone command-line client.
+- The README links to the Grok Build plugin (formerly Cursor).
+
 ## 1.2.0
 
 - New skill `vaiz-analytics` for `execute_analytics_query`: current task breakdowns and sums, task history (completions, status changes, reassignments), lead and cycle time, time in status, tracked hours, and plan vs actual.

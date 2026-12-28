@@ -4,7 +4,7 @@ Official Vaiz plugin for ChatGPT and Codex. It connects the assistant to your Va
 
 There is no server code in this repository. The MCP server is hosted at `https://api.vaiz.com/mcp`. No API token belongs in this repository, and none is required to use the plugin.
 
-Looking for another client? See the [Cursor plugin](https://github.com/vaizcom/vaiz-cursor-plugin) or [Claude Code plugin](https://github.com/vaizcom/vaiz-claude-plugin).
+Looking for another client? See the [Grok Build plugin](https://github.com/vaizcom/vaiz-cursor-plugin) or [Claude Code plugin](https://github.com/vaizcom/vaiz-claude-plugin).
 
 ## Installation
 

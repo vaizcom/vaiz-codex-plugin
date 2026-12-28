@@ -1,6 +1,6 @@
 {
   "name": "vaiz",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Connect ChatGPT and Codex to your Vaiz workspace: tasks, boards, documents, milestones, automations, AI agents, analytics, Space Memory, and GitHub/GitLab links via remote MCP with OAuth.",
   "author": {
     "name": "Vaiz Ltd.",
